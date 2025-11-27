@@ -1,0 +1,98 @@
+const userName = "jan";
+const userAge = 18;
+const likesJavaScript = true;
+const userHobby = "szachy";
+const userCity = "Cracow";
+
+const correctedUserName = userName[0].toUpperCase() + userName.slice(1);
+const ageIn10Years = userAge + 10;
+const isAdult = userAge >= 18;
+const isWarsawCitizen = userCity === "Warsaw";
+const likesJsAndIsAdult = likesJavaScript && isAdult;
+let message = `Witaj, ${correctedUserName}! Masz ${userAge} lat.`;
+if (likesJavaScript) {
+  message += "Lubisz JavaScript!";
+}
+if (isWarsawCitizen) {
+  message += "Mieszkasz w " + userCity + ".";
+}
+message += " Twoje hobby to " + userHobby + ".";
+console.log(message);
+---------------------------------------------------------------------------------------------------------------------------------
+
+const library = {
+  name: "Biblioteka",
+  books: [],
+};
+const book1 = {
+  title: "Władca Pierścieni I",
+  author: "J.R.R. Tolkien",
+  yearOfPublication: 1954,
+};
+const book2 = {
+  title: "Władca Pierścieni II",
+  author: "J.R.R. Tolkien",
+  yearOfPublication: 1955,
+};
+const book3 = {
+  title: "Władca Pierścieni III",
+  author: "J.R.R. Tolkien",
+  yearOfPublication: 1956,
+};
+library.books.push(book1, book2, book3);
+const title1 = library.books[0].title;
+const author1 = library.books[0].author;
+const yearOfPublication1 = library.books[0].yearOfPublication;
+const title2 = library.books[1].title;
+const author2 = library.books[1].author;
+const yearOfPublication2 = library.books[1].yearOfPublication;
+const title3 = library.books[2].title;
+const author3 = library.books[2].author;
+const yearOfPublication3 = library.books[2].yearOfPublication;
+const bookInfo1 = `Tytuł: ${title1}, Autor: ${author1}, Rok wydania: ${yearOfPublication1}.`;
+const bookInfo2 = `Tytuł: ${title2}, Autor: ${author2}, Rok wydania: ${yearOfPublication2}.`;
+const bookInfo3 = `Tytuł: ${title3}, Autor: ${author3}, Rok wydania: ${yearOfPublication3}.`;
+let oldestBook = title1;
+let earliestYear = yearOfPublication1;
+
+if (yearOfPublication2 < yearOfPublication1) {
+  earliestYear = yearOfPublication2;
+  oldestBook = title2;
+}
+if (yearOfPublication3 < earliestYear) {
+  earliestYear = yearOfPublication3;
+  oldestBook = title3;
+}
+const libraryInfo = `Nazwa biblioteki: ${library.name}, zawiera książki: ${title1}, ${title2}, ${title3}, najstarszy tytuł: ${oldestBook}`;
+
+
+----------------------------------------------------------------------------------------------------------------------------------
+const number1 = 1;
+const number2 = 2;
+const operationType = "+";
+let result;
+let message = "";
+let isValid = true;
+if (operationType === "+") {
+  result = number1 + number2;
+} else if (operationType === "-") {
+  result = number1 - number2;
+} else if (operationType === "*") {
+  result = number1 * number2;
+} else if (operationType === "/") {
+  if (number2 === 0) {
+    message = "Działanie nie może być wykonane z powodu dzielenia przez zero.";
+    isValid = false;
+  } else {
+    result = number1 / number2;
+  }
+} else {
+  message = "Wybrano nieprawidłową operację.";
+  isValid = false;
+}
+if (isValid) {
+  message = `Wynik operacji to: ${result}, który jest ${
+    result % 2 === 0 ? "parzysty" : "nieparzysty"
+  }.`;
+}
+console.log(message);
